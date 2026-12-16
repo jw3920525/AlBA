@@ -1,0 +1,33 @@
+wage:
+  floor: 10321                    # 이 금액 미만은 제외
+  legal_minimum:                  # 연도별 법정 최저시급 (실제 하한 = 둘 중 큰 값)
+    2026: 10320
+    2027: 10700
+  exclude_exact_minimum: false    # true면 그 해 최저시급과 같은 공고도 제외
+  lookahead_days: 31              # 근무 시작 시점을 감안해 며칠 뒤의 최저시급을 적용
+  bonus_step: 500                 # 최저시급보다 이만큼 높을 때마다
+  bonus_per_step: 3
+  bonus_max: 15
+
+period:
+  target_months: [3, 6]
+  points: {fit: 10, partial: 0, unknown: -3}   # 범위를 완전히 벗어나면 제외
+
+scoring:
+  base: 50                        # 카페·사무보조 수준의 기준선
+  notify_threshold: 65
+
+# 아래 키워드는 제목·직종·상세내용에서 찾음
+exclude_keywords: [상하차, 물류센터, 택배, 텔레마케팅, 아웃바운드, 보험영업, 방문판매, 유흥, 노래주점, 토킹바, 착석]
+
+rules:                            # 그룹당 한 번만 적용
+  - {name: 매우 편한 업무, points: 20, keywords: [독서실, 스터디카페, 무인매장, 좌석관리, 자리지킴]}
+  - {name: 편한 조건, points: 10, keywords: [공부 가능, 개인시간, 앉아서, 손님 적음]}
+  - {name: 복지, points: 5, keywords: [식사 제공, 식대 지원, 4대보험]}
+  - {name: 진입 쉬움, points: 3, keywords: [초보 가능, 경력무관]}
+  - {name: 기준선 업무, points: 0, keywords: [카페, 도서관, 총무, 사무보조]}
+  - {name: 서서 바쁜 업무, points: -15, keywords: [홀서빙, 주방, 패스트푸드, 뷔페, 고깃집]}
+  - {name: 육체노동, points: -25, keywords: [포장, 진열, 배달, 생산직, 건설]}
+  - {name: 감정노동, points: -15, keywords: [콜센터, 상담원, 판촉]}
+  - {name: 야간, points: -10, keywords: [야간, 새벽, 심야]}
+  - {name: 불안정 조건, points: -20, keywords: [수습기간, 3.3%, 인센티브제, 당일 통보]}
