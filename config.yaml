@@ -31,3 +31,10 @@ rules:                            # 그룹당 한 번만 적용
   - {name: 감정노동, points: -15, keywords: [콜센터, 상담원, 판촉]}
   - {name: 야간, points: -10, keywords: [야간, 새벽, 심야]}
   - {name: 불안정 조건, points: -20, keywords: [수습기간, 3.3%, 인센티브제, 당일 통보]}
+
+notify:
+  type: ntfy
+  max_per_run: 5                  # 한 번 실행에 보내는 최대 알림 수
+
+storage:
+  path: data/sent.db              # 발송 기록 (git에는 올리지 않음)

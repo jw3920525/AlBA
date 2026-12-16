@@ -2,7 +2,7 @@ from pathlib import Path
 
 import yaml
 
-REQUIRED = ("wage", "period", "scoring", "exclude_keywords", "rules")
+REQUIRED = ("wage", "period", "scoring", "exclude_keywords", "rules", "notify", "storage")
 
 
 def load_config(path: str | Path) -> dict:
